@@ -3,490 +3,213 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Migo Bagels · Bagels, Café &amp; Terraza Naranja en Roma Norte, CDMX</title>
-  <meta name="description" content="Migo Bagels en Jalapa 122, Roma Norte, CDMX. Bagels frescos estilo deli de Nueva York con toque mexicano, salmón de Chile, salsa macha y café de especialidad." />
+  <title>Migo Bagels · Bagels y café en Roma Norte, CDMX</title>
+  <meta name="description" content="Migo Bagels en Jalapa 122, Local A, Roma Norte, CDMX. Bagels estilo deli de Nueva York, café de especialidad y terraza naranja. Todos los días de 8:00 a.m. a 5:00 p.m." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,100,1,700..900;1,9..144,100,1,600..800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Full-viewport / hero falling bagel rain layer -->
-  <canvas id="bagel-rain-canvas" aria-hidden="true"></canvas>
-  <div id="bagel-pop-layer" aria-hidden="true"></div>
-
-  <!-- HERO / FEED TOP -->
   <header class="hero" id="inicio">
-    <div class="hero-bg" style="background-image: url('assets/hero-terrace.webp');"></div>
-    <div class="hero-scrim"></div>
+    <div class="hero-photo" style="background-image:url('assets/hero-terrace.webp')"></div>
+    <div class="hero-shade"></div>
 
-    <!-- Sunbeam-inspired Top Editorial Bar -->
-    <div class="top-bar">
-      <div class="top-bar-item top-bar-left">
-        <span class="sun-dot" aria-hidden="true"></span>
-        <span>Todos los días · 8:00 a.m. – 5:00 p.m.</span>
-      </div>
-      <div class="top-bar-dash" aria-hidden="true"></div>
-      <a href="#inicio" class="brand-lockup" aria-label="Migo Bagels Inicio">
-        <span class="brand-wordmark">Migo</span>
-        <span class="brand-sub">BAGELS &amp; CAFÉ · ROMA NORTE</span>
+    <div class="topbar">
+      <p class="topbar-side">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h16v2H4zm2-3 2-6h8l2 6H6zm3 6h2v3H9zm4 0h2v3h-2z" fill="currentColor"/></svg>
+        Pasa a visitarnos: 8am – 5pm
+      </p>
+      <span class="dash" aria-hidden="true"></span>
+      <a class="logo" href="#inicio" aria-label="Migo Bagels">
+        <span class="logo-word">Migo</span>
+        <span class="logo-sub">BAGELS &amp; CAFÉ CO.</span>
       </a>
-      <div class="top-bar-dash" aria-hidden="true"></div>
-      <div class="top-bar-item top-bar-right">
-        <span>Jalapa 122, Roma Nte · CDMX</span>
-      </div>
+      <span class="dash" aria-hidden="true"></span>
+      <p class="topbar-side right">Roma Norte, Ciudad de México</p>
     </div>
 
-    <!-- Hero Center Content -->
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <div class="hero-eyebrow">
-          <span class="rating-pill">★ 4.6 en Google · 296 reseñas</span>
-          <span class="ticket-pill">$200–$300 MXN p/p</span>
-        </div>
-        <h1 class="hero-title">
-          Bagels.<br />
-          Café.<br />
-          Roma Norte.
-        </h1>
-        <p class="hero-lead">
-          Estilo deli de Nueva York donde México se encuentra con NYC. Pan fresco cada mañana, salmón de Chile, salsa macha y nuestra terraza naranja en Jalapa 122.
-        </p>
-        <div class="hero-actions">
-          <a href="#carta" class="btn-sunbeam-outline">
-            <span>Ver Carta / Pedir</span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </a>
-          <a href="https://www.ubereats.com/mx" target="_blank" rel="noopener" class="btn-ghost-light">
-            Pedir en Uber Eats
-          </a>
-        </div>
-
-        <!-- Interactive Legend of the 6 falling bagel varieties -->
-        <div class="bagel-legend" aria-label="Tipos de bagels en la lluvia">
-          <span class="legend-label">Lluvia en vivo:</span>
-          <button type="button" class="legend-chip" data-flavor="everything">Everything</button>
-          <button type="button" class="legend-chip" data-flavor="salmoncito">Salmoncito</button>
-          <button type="button" class="legend-chip" data-flavor="jalapeno">Jalapeño &amp; Cheddar</button>
-          <button type="button" class="legend-chip" data-flavor="ajonjoli">Ajonjolí</button>
-          <button type="button" class="legend-chip" data-flavor="fresa">Fresa Dulce</button>
-          <button type="button" class="legend-chip" data-flavor="amapola">Amapola</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Sunbeam-inspired Bottom Controls Row -->
-    <div class="hero-bottom-bar">
-      <button type="button" class="drop-bagel-btn" id="drop-bagel-btn" title="Haz clic para soltar más bagels">
-        <span class="drop-text">Suelta un bagel. O 15</span>
-        <svg class="curved-arrow" viewBox="0 0 44 26" fill="none" aria-hidden="true">
-          <path d="M2 20 C 14 22, 24 14, 24 7 C 24 2, 17 2, 16 8 C 15 15, 25 19, 39 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M33 9 L 40 14 L 34 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
-
-      <nav class="floating-nav" aria-label="Navegación principal">
-        <a href="#carta">Carta</a>
-        <a href="#arma-tu-bagel">Arma tu Bagel</a>
-        <a href="#colabs">Colabs</a>
-        <a href="#nosotros">Nosotros</a>
-        <a href="#visitanos">Terraza</a>
-        <a href="https://www.ubereats.com/mx" target="_blank" rel="noopener">Uber Eats ↗</a>
-      </nav>
-
-      <div class="rain-controls">
-        <label class="rain-toggle" for="rain-toggle-input">
-          <span class="rain-toggle-label">Lluvia de Bagels</span>
-          <input type="checkbox" id="rain-toggle-input" checked />
-          <span class="toggle-track" aria-hidden="true">
-            <span class="toggle-thumb"></span>
-          </span>
-        </label>
-      </div>
+    <div class="hero-main">
+      <h1>Bagels.<br />Café.<br />Terraza.</h1>
+      <a class="menu-btn" href="#carta">Carta / Pedir <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
-  <!-- MARQUEE RIBBON -->
-  <div class="marquee-strip" aria-hidden="true">
-    <div class="marquee-track">
-      <span>HORNEADOS CADA MAÑANA</span><span class="dot">✦</span>
-      <span>SALMÓN IMPORTADO DE CHILE</span><span class="dot">✦</span>
-      <span>QUESO CREMA DE SALSA MACHA</span><span class="dot">✦</span>
-      <span>TERRAZA NARANJA · ROMA NORTE</span><span class="dot">✦</span>
-      <span>CAFÉ DE ESPECIALIDAD</span><span class="dot">✦</span>
-      <span>JALAPA 122 · 8 AM – 5 PM</span><span class="dot">✦</span>
-      <span>HORNEADOS CADA MAÑANA</span><span class="dot">✦</span>
-      <span>SALMÓN IMPORTADO DE CHILE</span><span class="dot">✦</span>
-      <span>QUESO CREMA DE SALSA MACHA</span><span class="dot">✦</span>
-      <span>TERRAZA NARANJA · ROMA NORTE</span><span class="dot">✦</span>
-      <span>CAFÉ DE ESPECIALIDAD</span><span class="dot">✦</span>
-      <span>JALAPA 122 · 8 AM – 5 PM</span><span class="dot">✦</span>
+  <section class="daily" id="diario">
+    <p class="script">Horneados y preparados cada día</p>
+    <div class="daily-stage">
+      <h2 class="daily-words" id="daily-words" aria-live="polite">
+        <span class="line" id="daily-a">Salmoncito. Cebollín.</span>
+        <span class="line second"><span id="daily-b">Jalapeño.</span><span class="cup-gap"></span><span id="daily-c">Macha.</span></span>
+      </h2>
+      <div class="daily-cup">
+        <img src="assets/sesame-plate.webp" alt="Bagel de ajonjolí de Migo Bagels servido en plato" />
+      </div>
     </div>
-  </div>
-
-  <!-- SECTION 1: MORE THAN A MORNING SPOT -->
-  <section class="section-tan pillars-section">
-    <div class="container">
-      <div class="section-header centered">
-        <p class="mono-kicker">HECHOS FRESCOS TODOS LOS DÍAS</p>
-        <h2 class="display-h2">Más que un lugar de <span class="italic-accent">mañana</span></h2>
-      </div>
-
-      <div class="pillars-grid">
-        <article class="pillar-card">
-          <div class="pillar-media">
-            <img src="assets/salmoncito.webp" alt="Bagel Salmoncito de Migo Bagels en su caja en Roma Norte" loading="lazy" />
-            <span class="sticker-badge badge-orange">El más pedido</span>
-          </div>
-          <div class="pillar-body">
-            <h3>Bagels de la Casa</h3>
-            <p>Pan fresco de panadero local todos los días. Pide nuestro <strong>Salmoncito</strong> con salmón de Chile y queso crema de cebollín, el clásico <strong>Ahuevito</strong> o el bagel de <strong>pavo</strong> con ingredientes frescos.</p>
-          </div>
-        </article>
-
-        <article class="pillar-card">
-          <div class="pillar-media">
-            <img src="assets/ahuevito.webp" alt="Bagel Ahuevito recién preparado en Migo Bagels" loading="lazy" />
-            <span class="sticker-badge badge-red">NYC × CDMX</span>
-          </div>
-          <div class="pillar-body">
-            <h3>Desayuno &amp; Salsa Macha</h3>
-            <p>Tradición deli neoyorquina con el carácter de la Roma Norte. Desde el <strong>Ahuevito</strong> de la mañana hasta nuestro <strong>bagel de jalapeño</strong> con <strong>queso crema de salsa macha</strong>.</p>
-          </div>
-        </article>
-
-        <article class="pillar-card">
-          <div class="pillar-media">
-            <img src="assets/terrace-front.webp" alt="Fachada y terraza naranja de Migo Bagels en Jalapa 122, Roma Norte" loading="lazy" />
-            <span class="sticker-badge badge-lilac">Jalapa 122</span>
-          </div>
-          <div class="pillar-body">
-            <h3>Café &amp; Terraza Naranja</h3>
-            <p>Acompaña tu bagel salado o dulce de <strong>fresa</strong> con un <strong>iced latte</strong>, espresso, americano o <strong>matcha</strong> en nuestra terraza naranja, para llevar o directo a tu casa por Uber Eats.</p>
-          </div>
-        </article>
-      </div>
+    <div class="daily-sides">
+      <img class="side left" src="assets/ahuevito.webp" alt="Bagel Ahuevito de Migo Bagels" />
+      <img class="side right" src="assets/salmoncito.webp" alt="Salmoncito de Migo Bagels en su caja" />
     </div>
   </section>
 
-  <!-- SECTION 2: LA CARTA -->
-  <section class="section-cream menu-section" id="carta">
-    <div class="container">
-      <div class="menu-header-row">
-        <div>
-          <p class="mono-kicker">LA CARTA DE MIGO</p>
-          <h2 class="display-h2">Lo que sale <span class="italic-accent">calientito</span></h2>
-        </div>
-        <div class="menu-meta-note">
-          <span class="mono-badge">Ticket promedio: $200–$300 MXN p/p</span>
-          <span class="mono-sub">Consumo en terraza · Para llevar · Uber Eats</span>
-        </div>
+  <section class="orange morning" id="carta">
+    <div class="morning-photos">
+      <img src="assets/box-bagels.webp" alt="Bagels de Migo Bagels en caja para llevar" />
+      <img src="assets/salmon-plate.webp" alt="Bagel con salmón sobre la mesa naranja de Migo" />
+      <img src="assets/deli-bagel.webp" alt="Bagel de ajonjolí cortado en Migo Bagels" />
+    </div>
+
+    <div class="morning-title-wrap">
+      <h2 class="display morning-title">Más que un lugar de mañana</h2>
+      <svg class="sun-burst" viewBox="0 0 220 220" aria-hidden="true">
+        <g fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.4">
+          <circle cx="110" cy="110" r="46"/>
+          <circle cx="110" cy="110" r="72"/>
+        </g>
+        <text x="110" y="118" text-anchor="middle" fill="rgba(255,255,255,.35)" font-size="22" font-family="Fraunces, serif">SUNBEAM</text>
+      </svg>
+    </div>
+
+    <div class="offer-grid">
+      <article class="offer">
+        <h3>DESAYUNO &amp; BAGELS</h3>
+        <p>Pan fresco de panadero local todos los días. Pide el Salmoncito con salmón de Chile y queso crema de cebollín, el Ahuevito o arma tu propio bagel.</p>
+      </article>
+      <article class="offer">
+        <h3>CAFÉ</h3>
+        <p>Café de especialidad para acompañar tu bagel: iced latte, americano, espresso o matcha, en la terraza o para llevar.</p>
+      </article>
+      <article class="offer">
+        <h3>PARA LLEVAR</h3>
+        <p>Consumo en el lugar, para llevar y envío a domicilio. También puedes pedir por Uber Eats.</p>
+      </article>
+    </div>
+
+    <div class="strip" aria-hidden="true">
+      <div class="strip-track">
+        <img src="assets/terrace-front.webp" alt="" />
+        <img src="assets/bagel-stack.webp" alt="" />
+        <img src="assets/lox-box.webp" alt="" />
+        <img src="assets/green-bagel.webp" alt="" />
+        <img src="assets/takeaway-box.webp" alt="" />
+        <img src="assets/interior-counter.webp" alt="" />
+        <img src="assets/terrace-front.webp" alt="" />
+        <img src="assets/bagel-stack.webp" alt="" />
+        <img src="assets/lox-box.webp" alt="" />
+        <img src="assets/green-bagel.webp" alt="" />
+        <img src="assets/takeaway-box.webp" alt="" />
+        <img src="assets/interior-counter.webp" alt="" />
       </div>
+    </div>
 
-      <div class="menu-tabs" role="tablist" aria-label="Categorías del menú">
-        <button type="button" class="menu-tab active" role="tab" aria-selected="true" data-tab="favoritos">Los Favoritos</button>
-        <button type="button" class="menu-tab" role="tab" aria-selected="false" data-tab="dulces-cafe">Dulces &amp; Café</button>
-        <button type="button" class="menu-tab" role="tab" aria-selected="false" data-tab="panes">Panes &amp; Aderezos</button>
+    <div class="split" id="pedir">
+      <div class="split-copy">
+        <h2 class="display">Para llevar y a domicilio</h2>
+        <p>Pide en la barra de Jalapa 122, llévatelo o recíbelo en casa por Uber Eats. Consumo en el lugar, para llevar y envío a domicilio.</p>
       </div>
+      <svg class="line-icon" viewBox="0 0 120 120" aria-hidden="true">
+        <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round">
+          <ellipse cx="62" cy="38" rx="28" ry="12"/>
+          <ellipse cx="62" cy="38" rx="10" ry="4"/>
+          <path d="M34 46c2 16 10 24 28 24s26-8 28-24"/>
+          <path d="M36 58c3 14 11 22 26 22s23-8 26-22"/>
+          <path d="M38 70c3 12 10 18 24 18s21-6 24-18"/>
+        </g>
+      </svg>
+      <a class="solid-btn" href="https://www.ubereats.com/mx" target="_blank" rel="noopener">Pedir en Uber Eats <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="rule"></div>
 
-      <div class="menu-panel active" id="tab-favoritos" role="tabpanel">
-        <div class="menu-grid">
-          <div class="menu-item featured">
-            <div class="menu-item-top">
-              <h4>Salmoncito</h4>
-              <span class="item-tag tag-orange">★ Más pedido</span>
-            </div>
-            <p>Salmón importado de Chile, generoso queso crema de cebollín e ingredientes frescos. El favorito de la casa: pídelo con un toque de salsa macha.</p>
-          </div>
-
-          <div class="menu-item">
-            <div class="menu-item-top">
-              <h4>Ahuevito</h4>
-              <span class="item-tag tag-yellow">Favorito de la mañana</span>
-            </div>
-            <p>El desayuno reconfortante estilo deli neoyorquino para arrancar el día en la Roma Norte.</p>
-          </div>
-
-          <div class="menu-item">
-            <div class="menu-item-top">
-              <h4>Bagel de Jalapeño &amp; Salsa Macha</h4>
-              <span class="item-tag tag-red">Toque mexicano</span>
-            </div>
-            <p>Bagel de jalapeño recién horneado con nuestro queso crema cremoso de salsa macha.</p>
-          </div>
-
-          <div class="menu-item">
-            <div class="menu-item-top">
-              <h4>Bagel de Pavo</h4>
-              <span class="item-tag tag-ink">Clásico deli</span>
-            </div>
-            <p>Pavo rebanado con ingredientes frescos y aderezos generosos, ideal para un lunch ligero o para llevar.</p>
-          </div>
-
-          <div class="menu-item">
-            <div class="menu-item-top">
-              <h4>Arma Tu Propio Bagel</h4>
-              <span class="item-tag tag-lilac">100% a tu gusto</span>
-            </div>
-            <p>Elige tu pan favorito (Everything, Jalapeño, Ajonjolí o Natural) y combínalo con el queso crema y extras que se te antojen.</p>
-          </div>
-
-          <div class="menu-item">
-            <div class="menu-item-top">
-              <h4>Bagel Dulce de Fresa</h4>
-              <span class="item-tag tag-pink">Dulce</span>
-            </div>
-            <p>Pan suavecito por dentro y dorado por fuera con nuestro queso crema dulce de fresa. Perfecto con un iced latte.</p>
-          </div>
-        </div>
+    <div class="split" id="colabs">
+      <svg class="line-icon leftish" viewBox="0 0 120 120" aria-hidden="true">
+        <g fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round">
+          <rect x="22" y="38" width="70" height="48" rx="6"/>
+          <path d="M22 56h70"/>
+          <path d="M48 38v48"/>
+        </g>
+      </svg>
+      <div class="split-copy">
+        <h2 class="display">Ediciones limitadas</h2>
+        <p>Colaboraciones de temporada: Chicharrón Norteño con @chicharronregio, y Everything Gouda &amp; Bratwurst con @clubcurry y @drinkorita.</p>
       </div>
+      <a class="solid-btn" href="https://www.instagram.com/migo.bagels/" target="_blank" rel="noopener">Ver en Instagram <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="rule"></div>
 
-      <div class="menu-panel" id="tab-dulces-cafe" role="tabpanel">
-        <div class="menu-grid">
-          <div class="menu-item">
-            <div class="menu-item-top">
-              <h4>Iced Latte</h4>
-              <span class="item-tag tag-orange">Favorito de terraza</span>
-            </div>
-            <p>Espresso de especialidad sobre hielo y leche cremosa, ideal para el sol de la Roma Norte.</p>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-top">
-              <h4>Matcha</h4>
-              <span class="item-tag tag-lilac">Caliente o frío</span>
-            </div>
-            <p>Matcha cremoso preparado al momento para acompañar un bagel dulce de fresa o un Salmoncito.</p>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-top">
-              <h4>Espresso &amp; Americano</h4>
-              <span class="item-tag tag-ink">Café de especialidad</span>
-            </div>
-            <p>Tueste balanceado para despertar bien desde las 8:00 a.m. todos los días.</p>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-top">
-              <h4>Bagel Dulce de Fresa</h4>
-              <span class="item-tag tag-pink">Postre / Mañana</span>
-            </div>
-            <p>Nuestro bagel dulce más querido por los clientes de Google Maps, con queso crema de fresa.</p>
-          </div>
-        </div>
+    <div class="split" id="nosotros">
+      <div class="split-copy">
+        <h2 class="display">Un poco sobre nosotros</h2>
+        <p>Dirigida por Isabella, Migo Bagels es un bagel shop estilo deli de Nueva York donde México se encuentra con NYC, en la Roma Norte, con su terraza naranja.</p>
       </div>
+      <svg class="line-icon" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M28 78c10-22 18-34 28-40 4 10 2 22-4 34M52 40c8-8 16-10 24-6-2 12-8 22-18 32M70 36c10-4 20 0 26 10-8 8-18 12-28 12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <a class="solid-btn" href="#visitanos">Cómo llegar <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="rule"></div>
+  </section>
 
-      <div class="menu-panel" id="tab-panes" role="tabpanel">
-        <div class="menu-grid">
-          <div class="menu-item">
-            <div class="menu-item-top">
-              <h4>Panes del Día</h4>
-              <span class="item-tag tag-orange">Panadero local</span>
-            </div>
-            <p><strong>Everything</strong> · <strong>Jalapeño</strong> · <strong>Ajonjolí</strong> · <strong>Natural</strong>. Horneados frescos cada mañana para lograr esa mordida clásica de Nueva York.</p>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-top">
-              <h4>Quesos Crema &amp; Aderezos</h4>
-              <span class="item-tag tag-red">Generosos</span>
-            </div>
-            <p><strong>Queso crema clásico</strong> · <strong>Cebollín</strong> · <strong>Salsa macha</strong> · <strong>Fresa</strong>. Conocidos por servirse bien generosos.</p>
-          </div>
-        </div>
-      </div>
+  <section class="follow" id="fotos">
+    <div class="collage">
+      <figure class="c1"><img src="assets/terrace-front.webp" alt="Fachada de Migo Bagels en Jalapa 122" /></figure>
+      <figure class="c2 polaroid"><img src="assets/salmoncito.webp" alt="Salmoncito en caja de Migo Bagels" /></figure>
+      <figure class="c3"><img src="assets/salmon-plate.webp" alt="Bagel con salmón en plato" /></figure>
+      <figure class="c4"><img src="assets/interior-counter.webp" alt="Interior de Migo Bagels" /></figure>
+      <figure class="c5 polaroid"><img src="assets/green-bagel.webp" alt="Bagel verde de Migo Bagels" /></figure>
+      <figure class="c6"><img src="assets/ahuevito.webp" alt="Ahuevito de Migo Bagels" /></figure>
+      <figure class="c7"><img src="assets/bagel-stack.webp" alt="Bagels apilados junto al logo de Migo" /></figure>
+      <figure class="c8"><img src="assets/sesame-plate.webp" alt="Bagel de ajonjolí en plato" /></figure>
+      <figure class="c9"><img src="assets/lox-box.webp" alt="Bagel con salmón en caja" /></figure>
+    </div>
+    <div class="follow-label">
+      <span class="sun" aria-hidden="true">✳</span>
+      <a href="https://www.instagram.com/migo.bagels/" target="_blank" rel="noopener">SÍGUENOS @MIGO.BAGELS</a>
     </div>
   </section>
 
-  <!-- SECTION 3: INTERACTIVE "ARMA TU PROPIO BAGEL" -->
-  <section class="section-tan builder-section" id="arma-tu-bagel">
-    <div class="container">
-      <div class="builder-card">
-        <div class="builder-left">
-          <p class="mono-kicker">INTERACTIVO · DELI TICKET</p>
-          <h2 class="display-h2">Arma tu <span class="italic-accent">propio bagel</span></h2>
-          <p class="builder-intro">Combina tu pan recién horneado con nuestros aderezos de la casa y arma tu pedido ideal para la terraza o Uber Eats.</p>
-
-          <div class="builder-group">
-            <span class="builder-step">1. Elige tu pan</span>
-            <div class="choice-pills" data-group="pan">
-              <button type="button" class="choice-pill active" data-value="Everything">Everything</button>
-              <button type="button" class="choice-pill" data-value="Jalapeño">Jalapeño</button>
-              <button type="button" class="choice-pill" data-value="Ajonjolí">Ajonjolí</button>
-              <button type="button" class="choice-pill" data-value="Natural">Natural</button>
-            </div>
-          </div>
-
-          <div class="builder-group">
-            <span class="builder-step">2. Elige tu aderezo</span>
-            <div class="choice-pills" data-group="aderezo">
-              <button type="button" class="choice-pill active" data-value="Queso crema de cebollín">Cebollín</button>
-              <button type="button" class="choice-pill" data-value="Queso crema de salsa macha">Salsa macha</button>
-              <button type="button" class="choice-pill" data-value="Queso crema clásico">Clásico</button>
-              <button type="button" class="choice-pill" data-value="Queso crema de fresa">Fresa</button>
-            </div>
-          </div>
-
-          <div class="builder-group">
-            <span class="builder-step">3. Proteína o toque extra</span>
-            <div class="choice-pills" data-group="extra">
-              <button type="button" class="choice-pill active" data-value="Salmón de Chile">Salmón de Chile</button>
-              <button type="button" class="choice-pill" data-value="Pavo fresco">Pavo</button>
-              <button type="button" class="choice-pill" data-value="Huevo estilo Ahuevito">Ahuevito</button>
-              <button type="button" class="choice-pill" data-value="Salsa macha aparte">Salsa macha extra</button>
-              <button type="button" class="choice-pill" data-value="Solo pan + queso crema">Sin extra</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="builder-right">
-          <div class="deli-ticket">
-            <div class="ticket-head">
-              <span>MIGO BAGELS · ROMA NORTE</span>
-              <span>ORDEN #01</span>
-            </div>
-            <div class="ticket-body">
-              <div class="ticket-row">
-                <span class="t-label">PAN</span>
-                <span class="t-val" id="ticket-pan">Everything</span>
-              </div>
-              <div class="ticket-row">
-                <span class="t-label">ADEREZO</span>
-                <span class="t-val" id="ticket-aderezo">Queso crema de cebollín</span>
-              </div>
-              <div class="ticket-row">
-                <span class="t-label">EXTRA</span>
-                <span class="t-val" id="ticket-extra">Salmón de Chile</span>
-              </div>
-            </div>
-            <div class="ticket-foot">
-              <p class="ticket-note">Listo para pedir en barra en Jalapa 122 o por delivery.</p>
-              <div class="ticket-actions">
-                <a href="https://www.ubereats.com/mx" target="_blank" rel="noopener" class="btn-solid-orange">Pedir en Uber Eats ↗</a>
-                <a href="tel:+525529382878" class="btn-outline-dark">Llamar 55 2938 2878</a>
-              </div>
-            </div>
-          </div>
-        </div>
+  <footer class="footer" id="visitanos">
+    <div class="giant" aria-hidden="true">Migo</div>
+    <div class="footer-mid">
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 160 160">
+          <circle cx="80" cy="80" r="76" fill="#d9c6e4"/>
+          <circle cx="80" cy="80" r="58" fill="none" stroke="#6d4d78" stroke-width="1.5"/>
+          <circle cx="80" cy="80" r="28" fill="none" stroke="#6d4d78" stroke-width="2"/>
+          <circle cx="80" cy="80" r="10" fill="none" stroke="#6d4d78" stroke-width="2"/>
+          <text x="80" y="28" text-anchor="middle" fill="#6d4d78" font-size="11" font-family="Space Mono, monospace">ROMA NORTE · CDMX</text>
+          <text x="80" y="142" text-anchor="middle" fill="#6d4d78" font-size="11" font-family="Space Mono, monospace">MIGO BAGELS</text>
+        </svg>
+      </div>
+      <div class="info-card">
+        <h3>CÓMO LLEGAR</h3>
+        <p>Jalapa 122, Local A,<br />Roma Norte, Cuauhtémoc,<br />06700 Ciudad de México</p>
+        <p><a href="tel:+525529382878">55 2938 2878</a></p>
+      </div>
+      <div class="info-card">
+        <h3>HORARIO</h3>
+        <p>Todos los días<br />8:00 a.m. – 5:00 p.m.</p>
+        <h3 class="follow-h">SÍGUENOS</h3>
+        <a class="ig" href="https://www.instagram.com/migo.bagels/" target="_blank" rel="noopener" aria-label="Instagram de Migo Bagels">IG</a>
       </div>
     </div>
-  </section>
-
-  <!-- SECTION 4: EDICIONES LIMITADAS & COLABORACIONES -->
-  <section class="section-vivid colabs-section" id="colabs">
-    <div class="container">
-      <div class="colabs-layout">
-        <div class="colabs-copy">
-          <p class="mono-kicker light">EDICIONES LIMITADAS &amp; COLABORACIONES</p>
-          <h2 class="display-h2 light">Drops que vuelan en la <span class="italic-accent light">Roma</span></h2>
-          <p class="colabs-lead">
-            Nos encanta colaborar con proyectos increíbles de CDMX y Monterrey para crear bagels de temporada que solo duran unos días.
-          </p>
-
-          <div class="colab-cards">
-            <article class="colab-card">
-              <div class="colab-card-head">
-                <h3>Chicharrón Norteño</h3>
-                <span class="colab-handle">con @chicharronregio</span>
-              </div>
-              <p>Una de nuestras colaboraciones más comentadas en redes: todo el sabor regio llevado a nuestro pan recién horneado.</p>
-            </article>
-
-            <article class="colab-card">
-              <div class="colab-card-head">
-                <h3>Everything Gouda &amp; Bratwurst</h3>
-                <span class="colab-handle">con @clubcurry y @drinkorita</span>
-              </div>
-              <p>Queso gouda fundido, tocino, salchicha bratwurst y puré de calabaza y manzana sobre bagel Everything.</p>
-            </article>
-          </div>
-
-          <a href="https://www.instagram.com/migo.bagels/" target="_blank" rel="noopener" class="btn-white-pill">
-            Ver próximos drops en @migo.bagels ↗
-          </a>
-        </div>
-
-        <div class="colabs-visual">
-          <div class="photo-frame-tilted">
-            <img src="assets/deli-bagel.webp" alt="Bagel de ajonjolí recién servido en plato en Migo Bagels" loading="lazy" />
-            <div class="photo-caption-strip">
-              <span>PAN FRESCO DIARIO</span>
-              <span>@MIGO.BAGELS</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 5: UN POCO SOBRE NOSOTROS -->
-  <section class="section-tan about-section" id="nosotros">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-story">
-          <p class="mono-kicker">UN POCO SOBRE NOSOTROS</p>
-          <h2 class="display-h2">De Nueva York a nuestra <span class="italic-accent">terraza naranja</span></h2>
-          <p class="about-text">
-            Dirigida por <strong>Isabella</strong>, <strong>Migo Bagels</strong> nació como un bagel shop compacto y cálido en el corazón de la Roma Norte: la nostalgia de un auténtico deli de Nueva York combinada con ingredientes mexicanos que nos encantan.
-          </p>
-          <p class="about-text">
-            Cada mañana recibimos pan fresco de panadero local, trabajamos con <strong>salmón importado de Chile</strong>, servimos aderezos generosos y preparamos café de especialidad para vecinos, caminantes y visitantes que buscan una comida rápida pero hecha con muchísimo cariño.
-          </p>
-        </div>
-
-        <div class="reviews-stack">
-          <div class="review-summary-card">
-            <div class="score-big">4.6</div>
-            <div>
-              <div class="stars" aria-label="4.6 de 5 estrellas">★★★★★</div>
-              <p class="mono-sub-dark">296 reseñas en Google Maps</p>
-            </div>
-          </div>
-          <blockquote class="review-quote">
-            “Pedí un bagel de Salmoncito y otro dulce de fresa. El pan está muy rico y los ingredientes súper frescos.”
-            <footer>— Reseña verificada en Google Maps</footer>
-          </blockquote>
-          <blockquote class="review-quote">
-            “Ingredientes de alta calidad, aderezos generosos, personal súper amable y ambiente acogedor en la terraza.”
-            <footer>— Resumen de comensales · Roma Norte</footer>
-          </blockquote>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 6: VISÍTANOS / FOOTER -->
-  <footer class="site-footer" id="visitanos">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="brand-wordmark footer-logo">Migo</div>
-          <p class="footer-tagline">Bagels estilo Nueva York con guiños mexicanos en la Roma Norte.</p>
-          <div class="footer-cta-row">
-            <a href="https://www.google.com/maps/search/?api=1&query=Migo+Bagels+Jalapa+122+Roma+Norte+CDMX" target="_blank" rel="noopener" class="btn-solid-orange">Cómo llegar ↗</a>
-            <a href="https://www.ubereats.com/mx" target="_blank" rel="noopener" class="btn-outline-light">Uber Eats ↗</a>
-          </div>
-        </div>
-
-        <div class="footer-col">
-          <h4>Ubicación</h4>
-          <p>Jalapa 122, Local A<br />Col. Roma Norte, Cuauhtémoc<br />06700 Ciudad de México, CDMX</p>
-        </div>
-
-        <div class="footer-col">
-          <h4>Horario &amp; Contacto</h4>
-          <p>Todos los días<br /><strong>8:00 a.m. – 5:00 p.m.</strong></p>
-          <p class="footer-phone"><a href="tel:+525529382878">55 2938 2878</a></p>
-          <p><a href="https://www.instagram.com/migo.bagels/" target="_blank" rel="noopener">@migo.bagels</a></p>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>Migo Bagels © 2026 · Roma Norte, CDMX</span>
-        <span>Consumo en el lugar · Para llevar · Envío a domicilio</span>
-      </div>
+    <div class="footer-bottom">
+      <span>Migo Bagels ©2026</span>
+      <a href="https://www.google.com/maps/search/?api=1&query=Migo+Bagels+Jalapa+122+Roma+Norte+CDMX" target="_blank" rel="noopener">Google Maps</a>
+      <a class="to-top" href="#inicio" aria-label="Volver arriba">↑</a>
     </div>
   </footer>
 
-  <script src="bagel-rain.js"></script>
+  <nav class="dock" aria-label="Navegación principal">
+    <a href="#nosotros">Nosotros</a>
+    <a href="#pedir">Pedir</a>
+    <a href="#diario">Café</a>
+    <a href="#carta">Carta</a>
+    <a href="#colabs">Colabs</a>
+    <a href="#visitanos">Contacto</a>
+    <a href="https://www.instagram.com/migo.bagels/" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+
   <script src="main.js"></script>
 </body>
 </html>
